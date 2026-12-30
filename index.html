@@ -75,7 +75,7 @@
     <div class="container">
         <div class="header">
             <h1>Sanity Gauge — Privacy Policy</h1>
-            <div class="last-updated">Last Updated: September 18, 2026</div>
+            <div class="last-updated">Last Updated: December 31, 2026</div>
         </div>
 
         <p>This Privacy Policy applies to the <strong>Sanity Gauge</strong> mobile application (package: <code>com.pokaapps.sanitygauge</code>), developed by Dan Poka. We are committed to protecting your privacy and being fully transparent about how data is handled.</p>
@@ -87,9 +87,10 @@
         <h2>1. Information We Process and How It Is Used</h2>
         <p>Sanity Gauge is an entertainment application designed to evaluate hypothetical ideas and provide comedic feedback. To deliver this functionality, the App processes the following data:</p>
         <ul>
-            <li><strong>Audio Data & Speech Input (Microphone):</strong> When you tap the microphone button, the App requests permission to record audio (<code>android.permission.RECORD_AUDIO</code>). Speech-to-text conversion is handled strictly on-device using the native Android Speech Recognizer. <strong>Raw audio recordings are never collected, stored, or uploaded to our servers or third parties.</strong></li>
+            <li><strong>Audio Data & Speech Input (Microphone):</strong> When you tap the microphone button, the App requests permission to record audio (<code>android.permission.RECORD_AUDIO</code>). Speech-to-text conversion is delegated directly to your device's built-in Android Speech Recognition service (such as Google Speech Services, governed by your OS speech settings) to produce a text transcript. <strong>Sanity Gauge never receives, collects, or stores raw audio recordings on our servers.</strong></li>
             <li><strong>User Input Text (Ideas for Evaluation):</strong> The scenario text you type or transcribe is transmitted securely via HTTPS to our serverless backend proxy (Supabase Edge Functions) to request comedic evaluation and risk scoring from Google Gemini AI models. Submissions are processed ephemerally to produce the score and roast, and are not tied to user accounts.</li>
-            <li><strong>Anonymous App Activity & Telemetry:</strong> To improve app stability, optimize performance, and understand user interest in potential features, the App logs anonymous app interactions (e.g., feature clicks, dialog views, and general risk score range) to our secure database (Supabase). This telemetry is completely anonymous and does not contain personal names, email addresses, phone numbers, or persistent hardware identifiers.</li>
+            <li><strong>Anonymous App Activity & Telemetry:</strong> To improve app stability, optimize performance, review in-app AI safety flags, and understand user interest in features, the App logs anonymous app interactions (e.g., feature clicks, dialog views, anonymous AI content report categories, and general risk score range) to our secure database (Supabase). This telemetry is completely anonymous and does not contain personal names, email addresses, phone numbers, or persistent hardware identifiers.</li>
+            <li><strong>Abuse Prevention & Rate-Limit Protection:</strong> To protect our AI infrastructure from automated spam and abuse, our serverless backend computes a keyed cryptographic hash (HMAC) of incoming request IP addresses solely to enforce hourly request limits. Raw IP addresses are never stored in our database, and transient rate-limit hashes are automatically purged within 2 hours.</li>
         </ul>
 
         <h2>2. Third-Party Services and Infrastructure</h2>
